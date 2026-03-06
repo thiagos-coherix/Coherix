@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit sensor data</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container1">
+
+    <h2>Edit sensor data</h2>
+
+    <form method="POST">
+
+        <label for="sensor">Sensor:</label><br>
+        <input type="text" name="sensor" value="{{ equipo[1] }}" ><br><br>
+
+		<label for="controller">Controller:</label><br>
+        <input type="text" name="controller" value="{{ equipo[2] }}" ><br><br>
+
+		<label for="customer">Customer:</label><br>
+        <input type="text" name="customer" value="{{ equipo[3] }}" ><br><br>
+
+		<label for="line">Line:</label><br>
+        <input type="text" name="line" value="{{ equipo[4] }}" ><br><br>
+
+		<label for="station">Station:</label><br>
+        <input type="text" name="station" value="{{ equipo[5] }}" ><br><br>
+
+		<label for="generation">Generation:</label><br>
+        <input type="text" name="generation" value="{{ equipo[6] }}" ><br><br>
+		
+		<label for="standoff">Standoff:</label><br>
+        <input type="text" name="standoff" value="{{ equipo[7] }}" ><br><br>
+		
+        <button type="submit">Save</button>
+
+    </form>
+
+    <br>
+	<button class="ver_equipos" onclick="window.location.href='/ver_equipos'">Cancel</button>
+
+
+</body>
+</html>

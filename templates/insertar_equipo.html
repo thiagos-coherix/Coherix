@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Insert sensor data</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        // Función para mover el foco al siguiente campo y evitar que el formulario se envíe
+        function focusNextField(event, nextFieldId) {
+            if (event.key === 'Enter') {
+                event.preventDefault();  // Evita que el formulario se envíe al presionar Enter
+                document.getElementById(nextFieldId).focus();  // Mueve el foco al siguiente campo
+            }
+        }
+    </script>
+</head>
+<body>
+
+<div class="container1">
+    <h2>Insert sensor data</h2>
+
+    <!-- Mostrar mensaje de error si existe -->
+    {% if error %}
+    <div style="color: red; margin-bottom: 10px;">
+        <strong>{{ error }}</strong>
+    </div>
+    {% endif %}
+
+    <!-- Mostrar mensaje de éxito si existe -->
+    {% if success %}
+    <div style="color: green; margin-bottom: 10px;">
+        <strong>{{ success }}</strong>
+    </div>
+    {% endif %}
+
+    <!-- Formulario para insertar datos -->
+    <form method="POST" onsubmit="return false;">  <!-- Se evita que el formulario se envíe automáticamente -->
+        <label for="sensor">Sensor:</label><br>
+        <input type="text" name="sensor" id="sensor" class="custom-input" onkeydown="focusNextField(event, 'controller')" ><br><br>
+        
+        <label for="controller">Controller:</label><br>
+        <input type="text" name="controller" id="controller" class="custom-input" onkeydown="focusNextField(event, 'customer')" ><br><br>
+       
+        <label for="customer">Customer:</label><br>
+        <input type="text" name="customer" id="customer" class="custom-input" onkeydown="focusNextField(event, 'line')" ><br><br>
+
+        <label for="line">Line:</label><br>
+        <input type="text" name="line" id="line" class="custom-input" onkeydown="focusNextField(event, 'station')" ><br><br>
+
+        <label for="station">Station:</label><br>
+        <input type="text" name="station" id="station" class="custom-input" onkeydown="focusNextField(event, 'generation')" ><br><br>
+		
+		<label for="generation">Generation:</label><br>
+        <input type="text" name="generation" id="generation" class="custom-input" onkeydown="focusNextField(event, 'standoff')" ><br><br>
+		
+		<label for="standoff">Standoff:</label><br>
+        <input type="text" name="standoff" id="standoff" class="custom-input" onkeydown="focusNextField(event, 'submit_button')" ><br><br>
+
+        <button type="submit" id="submit_button" onclick="this.form.submit();">Save</button>
+    
+	</form>
+
+    <!-- Botón Volver -->
+	<br>
+    <button class="dashboard" onclick="window.location.href='/dashboard'">Return</button>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Coherix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container1">
+        <h2>Login "Sensors Mexico"</h2>
+
+<!-- Mostrar mensaje de error si existe -->
+{% if error %}
+    <div style="color: black; margin-top: 5px; margin-bottom: 20px; margin-left: 10px;">
+        <strong>{{ error }}</strong>
+    </div>
+{% endif %}
+
+        <form method="POST">
+            <label for="usuario">Select the User:</label><br>
+            <!-- Lista desplegable de usuarios con una opción vacía -->
+            <select name="usuario" id="usuario" required>
+                <option value="" disabled selected>Select the User</option> <!-- Opción vacía -->
+                <option value="Thiago Silva">Thiago Silva</option>
+                <option value="Cleiton Silva">Cleiton Silva</option>
+                <option value="Ivan Perez">Ivan Perez</option>
+            </select><br>
+
+            <label for="password">Password:</label><br>
+            <input type="password" name="password" id="password" required><br>
+
+            <button type="submit">Enter</button> <!-- Botón para enviar el formulario -->
+        </form>
+    </div>
+</body>
+</html>
+
+
+
+

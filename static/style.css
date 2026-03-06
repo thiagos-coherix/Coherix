@@ -1,0 +1,342 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: flex-start; /* alinhamento horizontal inicial */
+    align-items: flex-start;     /* alinhamento vertical inicial */
+    background-color: #cccccc; /* fundo cinza */
+    font-family: Arial, sans-serif;
+    position: relative;
+    overflow: hidden; /* evita scroll por causa do brilho */
+}
+
+/* Imagem cobrindo toda a tela com transparência e degradê nas bordas */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0; /* inicia do canto superior esquerdo */
+    width: 100%;
+    height: 100%;
+    background: url('/static/imagenes/Wallpaper Coherix 3D_8-16-23 (2).jpg') top left no-repeat;
+    background-size: cover; /* cobre toda a tela mantendo proporção */
+    opacity: 0.5; /* 20% de transparência */
+
+    /* Degradê suave nas bordas */
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: cover;
+
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: cover;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Brilho animado sobre a imagem */
+body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0; /* cobre toda a tela */
+    background: radial-gradient(circle, rgba(255,255,255,0.2), rgba(255,255,255,0));
+    animation: glow 3s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Animação de brilho */
+@keyframes glow {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.15;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.25;
+    }
+    100% {
+        transform: scale(0.95);
+        opacity: 0.15;
+    }
+}
+
+/* Responsivo: tablets e celulares */
+@media (max-width: 1024px) {
+    body::before,
+    body::after {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body::before,
+    body::after {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* Responsivo: tablets */
+@media (max-width: 768px) {
+    body::before,
+    body::after {
+        width: 80%; /* ocupa mais largura em tablets */
+        max-width: none;
+    }
+}
+
+/* Responsivo: celulares */
+@media (max-width: 480px) {
+    body::before,
+    body::after {
+        width: 95%; /* ocupa quase toda largura em celulares */
+        max-width: none;
+    }
+}
+
+/* Animação de brilho */
+@keyframes glow {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.15;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.25;
+    }
+    100% {
+        transform: scale(0.95);
+        opacity: 0.15;
+    }
+}
+
+/* Responsivo: tablets */
+@media (max-width: 768px) {
+    body::before,
+    body::after {
+        width: 70%;
+    }
+}
+
+/* Responsivo: celulares */
+@media (max-width: 480px) {
+    body::before,
+    body::after {
+        width: 90%;
+    }
+}
+
+/* Contenedor principal */
+.container {
+    width: 600px; /* Ancho fijo */
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.0); /* Fondo transparente */
+    border-radius: 8px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+    position: absolute; /* Fijamos su posición */
+    top: 50%; /* Posiciona en el centro vertical */
+    left: 50%; /* Posiciona en el centro horizontal */
+    transform: translate(-50%, -50%); /* Ajusta el contenedor para que esté centrado */
+    z-index: 1; /* Asegura que el contenedor quede por encima de la imagen */
+}
+
+
+/* Títulos */
+h1 {
+    color: black;
+    font-size: 40px;
+    text-align: left;
+}
+
+label {
+    margin-left: 10px; /* Distancia de 30px desde la izquierda */
+	margin-bottom: 7px; /* Espacio inferior entre el <h2> y el siguiente elemento */
+	font-size: 17px; /* Aumentamos el tamaño del texto a 20px */
+}
+
+
+/* Estilo para el h2 con márgenes ajustados */
+h2 {
+    color: #808080;  /* Gris oscuro */
+    font-size: 40px;  /* Tamaño fijo en píxeles */
+    text-align: left; /* Alineación a la izquierda */
+    margin-top: 15px; /* Distancia de 20px desde la parte superior de la página */
+    margin-left: 10px; /* Distancia de 30px desde la izquierda */
+    margin-bottom: 30px; /* Espacio inferior entre el <h2> y el siguiente elemento */
+}
+
+input[type="password"], select {
+    width: 275px;
+    height: 9px;
+    padding: 12px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+	margin-left: 10px; /* Distancia de 30px desde la izquierda */
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: rgba(255, 255, 255, 0.3);
+    font-size: 10px; /* Aumentamos el tamaño del texto a 20px */
+}
+
+input{
+    width: 275px;
+    height: 9px;
+    padding: 12px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+	margin-left: 10px; /* Distancia de 30px desde la izquierda */
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: rgba(255, 255, 255, 0.3);
+    font-size: 15px; /* Aumentamos el tamaño del texto a 20px */
+}
+
+
+/* Estilo para el campo select (lista de usuarios) */
+select {
+    width: 300px;
+	height: 35px;
+    padding: 12px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+	margin-left: 10px; /* Distancia de 30px desde la izquierda */
+    border-radius: 5px;
+    border: 1px solid #ccc; /* Borde gris claro */
+    background: rgba(255, 255, 255, 0.5); /* Fondo blanco translúcido */
+    color: black; /* Color del texto en la lista */
+	font-size: 10px; /* Aumentamos el tamaño del texto a 20px */
+}
+
+/* Estilo para el botón */
+button {
+    padding: 12px 20px;
+    width: auto; /* Ancho fijo para los botones */
+    height: auto; /* Altura fija para los botones */
+    margin: 10px; /* Espacio entre los botones y los centra */
+    display: block; /* Asegura que los botones estén uno debajo del otro */
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #808080;
+    min-width: 170px; /* Asegura que el botón no cambie de tamaño */
+	margin-top: 20px; /* Espaciado entre los campos y el botón */
+	margin-left: 10px; /* Distancia de 30px desde la izquierda */
+}
+
+/* Estilos específicos para los diferentes botones */
+.logout {
+    background-color: #D3D3D3; /* Rojo */
+    color: black;
+}
+
+.logout:hover {
+    background-color: #808080; /* Rojo oscuro */
+}
+
+
+.dashboard {
+    background-color: #D3D3D3; /* Rojo */
+    color: black;
+}
+
+.dashboard:hover {
+    background-color: #808080; /* Rojo oscuro */
+}
+
+/* Estilo para el hover del botón */
+button:hover {
+    background-color: #D3D3D3;
+}
+
+/* Estilo para el botón "Volver" */
+button.back-button {
+    display: inline-block;
+    width: auto; /* Ajustamos el tamaño para que no cambie */
+    padding: 10px;
+    background-color: #808080;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 15px; /* Espaciado entre los campos y el botón */
+	margin-left: 10px; /* Distancia de 30px desde la izquierda */
+}
+
+/* Hover para el botón "Volver" */
+button.back-button:hover {
+    background-color: #D3D3D3;
+}
+
+table {
+    width: 80%;  /* La tabla ocupa el 70% del ancho del contenedor */
+    border-collapse: collapse;  /* Evitar bordes dobles entre las celdas */
+    margin-top: 50px;  /* Márgenes arriba de la tabla */
+}
+
+table, th, td {
+    border: 1px solid #ddd;  /* Borde gris claro para la tabla y las celdas */
+}
+
+/* Establecer el ancho específico para cada columna */
+th:nth-child(1), td:nth-child(1) {
+    width: 2%;  /* Primer columna (por ejemplo, Nombre) */
+}
+
+th:nth-child(2), td:nth-child(2) {
+    width: 10%;  /* Segunda columna (por ejemplo, Marca) */
+}
+
+th:nth-child(3), td:nth-child(3) {
+    width: 10%;  /* Tercera columna (por ejemplo, Modelo) */
+}
+
+th:nth-child(4), td:nth-child(4) {
+    width: 30%;  /* Cuarta columna (por ejemplo, Serie o Ubicación) */
+}
+
+th:nth-child(5), td:nth-child(5) {
+    width: 20%;  /* Cuarta columna (por ejemplo, Serie o Ubicación) */
+}
+
+th:nth-child(6), td:nth-child(6) {
+    width: 20%;  /* Cuarta columna (por ejemplo, Serie o Ubicación) */
+}
+
+th:nth-child(7), td:nth-child(7) {
+    width: 10%;  /* Cuarta columna (por ejemplo, Serie o Ubicación) */
+}
+
+th:nth-child(8), td:nth-child(7) {
+    width: 10%;  /* Cuarta columna (por ejemplo, Serie o Ubicación) */
+}
+
+th:nth-child(9), td:nth-child(7) {
+    width: 45%;  /* Cuarta columna (por ejemplo, Serie o Ubicación) */
+}
+
+
+/* Estilo para el encabezado */
+th {
+    background: rgba(255, 255, 255, 0.3);  /* Fondo translúcido para el encabezado */
+    color: black;  /* Color de texto blanco */
+    padding: 17px;  /* Espacio dentro de las celdas del encabezado */
+	text-align: center;  /* Alinear el texto a la izquierda */
+}
+
+/* Estilo para los enlaces (si los tienes en la tabla) */
+a {
+    text-decoration: none;  /* Eliminar subrayado de los enlaces */
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> <!-- Enlazar tu CSS -->
+</head>
+<body>
+
+    <div class="container1">
+        <h2>Welcome {{ usuario }}</h2>
+
+        <hr>
+		
+<button class="Insertar equipos" onclick="window.location.href='/equipos'">Insert Sensor</button>
+<button class="ver equipos equipos" onclick="window.location.href='/ver_equipos'">List of sensors</button>
+
+<br><br>
+
+<a href="/exportar_excel">
+<button>Export data</button>
+</a>
+
+<button class="logout" onclick="window.location.href='/logout'">Log Out</button>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipos Registrados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* Estilo para la tabla */
+        table {
+            width: 80%;  /* Mantiene el 80% del ancho de la pantalla */
+			height: 10px;  /* Fija la altura de las filas a 40px */
+            margin-top: 50px;  /* Espaciado entre los campos y el botón */
+            margin-left: 10px;  /* Distancia de 10px desde la izquierda */
+            margin-right: 10px; /* Distancia de 10px desde la derecha */
+            border-collapse: collapse;  /* Combina los bordes de las celdas */
+            table-layout: fixed;  /* Fija el diseño de la tabla para que no cambie su tamaño */
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;  /* Borde gris claro para la tabla y celdas */
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.2);  /* Fondo translúcido para el encabezado */
+            color: black;  /* Texto negro */
+            padding: 12px;
+            text-align: left;
+			font-size: 20px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.2); /* Fondo translúcido para las celdas */
+            color: black;  /* Texto blanco */
+            height: 10px;  /* Fija la altura de las filas a 40px */
+			font-size: 15px;
+        }
+
+        tr:nth-child(odd) {
+            background: rgba(255, 255, 255, 0.2);  /* Alterna el fondo para las filas impares */
+        }
+
+        /* Estilo para los botones */
+        button {
+            padding: 11px 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 5px; /* Espaciado entre los botones */
+            display: inline-block;  /* Asegura que los botones estén uno al lado del otro */
+        }
+
+        button:hover {
+            opacity: 0.8; /* Efecto visual al pasar el ratón */
+        }
+
+        .edit-button {
+            background-color: #808080; /* Gris para editar */
+            color: black;
+        }
+
+        .delete-button {
+            background-color: #808080; /* Gris para eliminar */
+            color: black;
+        }
+
+        a {
+            text-decoration: none;
+            margin-right: 5px; /* Añadir un pequeño margen entre los enlaces */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container1">
+    <h2>List of Sensores - México</h2>
+   <!-- Enlace para volver al Dashboard -->
+  
+	<button class="dashboard" onclick="window.location.href='/dashboard'">Return</button>
+	
+	<form method="GET" action="/ver_equipos">
+	<input type="text" name="buscar" placeholder="Buscar Sensor" value="{{ buscar }}">
+	<button type="submit">Buscar</button>
+	
+	<a href="/ver_equipos">
+	<button>Show all</button>
+	</a>
+	
+	</form>
+	<br>
+	
+	
+	
+	
+	
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Sensor</th>
+                <th>Controller</th>
+                <th>Customer</th>
+                <th>Line</th>
+                <th>Station</th>
+				<th>Generation</th>
+				<th>Standoff</th>
+                <th>Shares</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for equipo in equipos %}
+            <tr>
+                <td>{{ equipo[0] }}</td>
+                <td>{{ equipo[1] }}</td>
+                <td>{{ equipo[2] }}</td>
+                <td>{{ equipo[3] }}</td>
+                <td>{{ equipo[4] }}</td>
+                <td>{{ equipo[5] }}</td>
+				<td>{{ equipo[6] }}</td>
+				<td>{{ equipo[7] }}</td>
+                <td>
+                    <!-- Los botones Editar y Eliminar ahora estarán al lado del otro -->
+                    <a href="/Editar/{{ equipo[0] }}">
+                        <button class="edit-button">Edit</button>
+                    </a>
+                    <a href="/eliminar/{{ equipo[0] }}">
+                        <button class="delete-button">Delete</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+ 
+</div>
+
+</body>
+</html>
